@@ -2,8 +2,9 @@
 
 <div>
   <% @products.each do |product| %>
-      <p>
-          <%= product.name %>
-      </p>
+    <%= link_to product.name, product_path(product.id) %>
   <% end %>
 </div>
+
+<strong>create a new one: <br></strong>
+<%= link_to "New Product", new_product_path %>
