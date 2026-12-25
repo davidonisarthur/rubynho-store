@@ -1,0 +1,10 @@
+<h1>All the products</h1>
+
+<div>
+  <% @products.each do |product| %>
+    <%= link_to product.name, product_path(product.id) %>
+  <% end %>
+</div>
+
+<strong>create a new one: <br></strong>
+<%= link_to "New Product", new_product_path %>
