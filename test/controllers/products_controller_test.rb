@@ -16,11 +16,25 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
     sign_in_as users(:one)
 
     assert_difference "Product.count" do
-      post products_path, params: { product: { name: "Mug", description: "<strong>Big</strong>" } }
+      post products_path, params: { product: { name: "Mug", description: "<strong>Big</strong>", inventory_count: 0 } }
     end
 
     follow_redirect!
     assert_select "h1", "Mug"
     assert_select "strong", "Big"
+    assert_select "p", "Out of stock"
+  end
+
+  test "guests can subscribe and unsubscribe" do
+    product = products(:tshirt)
+
+    assert_difference "Subscriber.count" do
+      post product_subscribers_path(product), params: { subscriber: { email: "new@example.org" } }
+    end
+
+    assert_difference "Subscriber.count", -1 do
+      get unsubscribe_path(token: Subscriber.last.generate_token_for(:unsubscribe))
+    end
+    assert_redirected_to root_path
   end
 end
