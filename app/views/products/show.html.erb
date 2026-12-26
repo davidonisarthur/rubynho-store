@@ -4,8 +4,10 @@
   <%= image_tag @product.featured_image if @product.featured_image.attached? %>
 
   <section class="product-info">
-    <h1><%= @product.name %></h1>
-    <%= @product.description %>
+    <% cache @product do %>
+      <h1><%= @product.name %></h1>
+      <%= @product.description %>
+    <% end %>
 
     <% if authenticated? %>
       <%= link_to "Edit", edit_product_path(@product) %>
