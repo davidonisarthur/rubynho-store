@@ -16,10 +16,11 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
     sign_in_as users(:one)
 
     assert_difference "Product.count" do
-      post products_path, params: { product: { name: "Mug" } }
+      post products_path, params: { product: { name: "Mug", description: "<strong>Big</strong>" } }
     end
 
     follow_redirect!
     assert_select "h1", "Mug"
+    assert_select "strong", "Big"
   end
 end
